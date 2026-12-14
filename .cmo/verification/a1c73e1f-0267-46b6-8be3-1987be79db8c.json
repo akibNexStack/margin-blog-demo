@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "rule": "DUPLICATE_TITLE",
+  "url": "https://test-project-lemon-seven.vercel.app/field-notes",
+  "existingMetadata": [
+    "Margin — A little room for good ideas"
+  ]
+}
