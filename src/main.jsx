@@ -20,6 +20,15 @@ function App(){
  const link=(url)=>({href:url,onClick:e=>go(e,url)});
  const post=posts.find(p=>path===`/blog/${p.slug}`);
  const visible=posts.filter(p=>(category==='All stories'||p.category===category)&&`${p.title} ${p.excerpt}`.toLowerCase().includes(search.toLowerCase()));
+ 
+ /* cmo:route-title:%2Ffield-notes:start */
+ React.useEffect(() => {
+   if (path !== "/field-notes") return;
+   const previousTitle = document.title;
+   document.title = "Field Notes on Paying Attention | Margin";
+   return () => { if (document.title === "Field Notes on Paying Attention | Margin") document.title = previousTitle; };
+ }, [path]);
+ /* cmo:route-title:%2Ffield-notes:end */
  return <><header><a className="logo" {...link('/')}>margin<span>✳</span></a><nav aria-label="Main navigation"><a {...link('/')} className={path==='/'?'active':''}>The journal</a><a {...link('/blog/the-art-of-paying-attention')}>Featured story</a><a {...link('/fix-test')} className={path.startsWith('/fix-test')?'active':''}>Fix test</a></nav><span className="header-note">An independent journal</span></header>
  {fixturePaths.includes(path)?<AuditFixtures key={path} path={path} link={link}/>:path==='/fix-test'?<FixTestPage link={link}/>:path==='/'?<main><section className="intro"><p className="eyebrow">IDEAS WORTH MAKING ROOM FOR</p><h1>A little room<br/>for <em>good ideas.</em></h1><p className="intro-copy">Notes on design, technology, and the everyday.<br/>For curious minds who like to look a little closer.</p><span className="intro-mark" aria-hidden="true">✳</span></section>
  <a className="featured" {...link(`/blog/${posts[0].slug}`)}><div className="feature-image"><img src={photo(posts[0].image)} alt="Sunlight filtering through a quiet green forest"/><span className="image-label">THE EDITOR'S PICK</span></div><div className="feature-copy"><p className="eyebrow">LIFE & PERSPECTIVE</p><h2>{posts[0].title}</h2><p>{posts[0].excerpt}</p><div className="byline"><span className="avatar">AK</span><span>Alex Kim<small>{posts[0].date} · {posts[0].time}</small></span></div><span className="read-link">Read the story</span></div></a>
