@@ -20,7 +20,7 @@ function MissingH1() {
 }
 
 function MultipleH1() {
-  return <><p className="eyebrow">MULTIPLE_H1</p><h1>Room for creativity</h1><p>Make space for ideas before the day fills up.</p><section className="test-case"><h1>A daily creative practice</h1><p>This separate section deliberately uses a second H1. A fix should preserve one main H1 and use a suitable level here.</p></section></>;
+  return <><p className="eyebrow">MULTIPLE_H1</p><h1>Room for creativity</h1><p>Make space for ideas before the day fills up.</p><section className="test-case"><h2>A daily creative practice</h2><p>This separate section deliberately uses a second H1. A fix should preserve one main H1 and use a suitable level here.</p></section></>;
 }
 
 function DuplicateHeadings() {
