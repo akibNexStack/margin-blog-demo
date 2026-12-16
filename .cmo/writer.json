@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "contentDirectory": "src/content/writer",
+  "routePrefix": "/blog/",
+  "previewPath": "/writer-preview",
+  "reservedSlugs": ["the-art-of-paying-attention", "designing-for-a-little-less", "a-more-human-internet", "take-the-scenic-route"]
+}
