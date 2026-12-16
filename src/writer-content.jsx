@@ -52,16 +52,23 @@ export function useWriterPreview(active) {
   const [article, setArticle] = React.useState(null);
   React.useEffect(() => {
     if (!active) return;
+    let editorOrigin;
+    try {
+      const editor = new URL(new URLSearchParams(window.location.search).get('editorOrigin'));
+      if (editor.origin !== editor.href.replace(/\/$/, '') || editor.username || editor.password ||
+        !(editor.protocol === 'https:' || (editor.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(editor.hostname)))) return;
+      editorOrigin = editor.origin;
+    } catch { return; }
     const robots = document.createElement('meta');
     robots.name = 'robots'; robots.content = 'noindex,nofollow,noarchive'; document.head.append(robots);
     function receive(event) {
       if (event.source !== window.parent || window.parent === window || event.data?.type !== 'cmo:writer-preview') return;
-      if (!/^https?:\/\//.test(event.origin) || !validArticle(event.data.article)) return;
+      if (event.origin !== editorOrigin || !validArticle(event.data.article)) return;
       setArticle(asPost(event.data.article));
       event.source.postMessage({ type: 'cmo:writer-preview-rendered', versionId: event.data.article.source.versionId }, event.origin);
     }
     window.addEventListener('message', receive);
-    window.parent.postMessage({ type: 'cmo:writer-preview-ready' }, '*');
+    window.parent.postMessage({ type: 'cmo:writer-preview-ready' }, editorOrigin);
     return () => { window.removeEventListener('message', receive); robots.remove(); };
   }, [active]);
   return active ? article : null;
