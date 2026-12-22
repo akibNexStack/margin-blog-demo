@@ -32,6 +32,15 @@ function App(){
    return () => { if (document.title === "Field Notes on Paying Attention | Margin") document.title = previousTitle; };
  }, [path]);
  /* cmo:route-title:%2Ffield-notes:end */
+ 
+ /* cmo:route-title:%2F:start */
+ React.useEffect(() => {
+   if (path !== "/") return;
+   const previousTitle = document.title;
+   document.title = "Margin Journal | Design, Technology & Everyday Life";
+   return () => { if (document.title === "Margin Journal | Design, Technology & Everyday Life") document.title = previousTitle; };
+ }, [path]);
+ /* cmo:route-title:%2F:end */
  return <><header><a className="logo" {...link('/')}>margin<span>✳</span></a><nav aria-label="Main navigation"><a {...link('/')} className={path==='/'?'active':''}>The journal</a><a {...link('/blog/the-art-of-paying-attention')}>Featured story</a><a {...link('/fix-test')} className={path.startsWith('/fix-test')?'active':''}>Fix test</a></nav><span className="header-note">An independent journal</span></header>
  {path==='/writer-preview'?(previewPost?<WriterArticle post={previewPost} link={link} preview/>:<main className="not-found"><p role="status">Waiting for your saved Writer article…</p></main>):fixturePaths.includes(path)?<AuditFixtures key={path} path={path} link={link}/>:path==='/fix-test'?<FixTestPage link={link}/>:path==='/'?<main><section className="intro"><p className="eyebrow">IDEAS WORTH MAKING ROOM FOR</p><h1>A little room<br/>for <em>good ideas.</em></h1><p className="intro-copy">Notes on design, technology, and the everyday.<br/>For curious minds who like to look a little closer.</p><span className="intro-mark" aria-hidden="true">✳</span></section>
  <a className="featured" {...link(`/blog/${demoPosts[0].slug}`)}><div className="feature-image"><img src={photo(demoPosts[0].image)} alt="Sunlight filtering through a quiet green forest"/><span className="image-label">THE EDITOR'S PICK</span></div><div className="feature-copy"><p className="eyebrow">LIFE & PERSPECTIVE</p><h2>{demoPosts[0].title}</h2><p>{demoPosts[0].excerpt}</p><div className="byline"><span className="avatar">AK</span><span>Alex Kim<small>{demoPosts[0].date} · {demoPosts[0].time}</small></span></div><span className="read-link">Read the story</span></div></a>
