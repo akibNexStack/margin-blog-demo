@@ -16,7 +16,7 @@ export function FixtureLinks({ link }) {
 }
 
 function MissingH1() {
-  return <><p className="eyebrow">MISSING_H1</p><h2>A slower morning</h2><p>This page deliberately has no H1. Its main heading is an H2.</p><p>Give yourself a little room to notice the light, the quiet, and the beginning of a new day.</p></>;
+  return <><p className="eyebrow">MISSING_H1</p><h1>A slower morning</h1><p>This page deliberately has no H1. Its main heading is an H2.</p><p>Give yourself a little room to notice the light, the quiet, and the beginning of a new day.</p></>;
 }
 
 function MultipleH1() {
