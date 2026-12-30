@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "rule": "ORPHAN_PAGE",
+  "url": "https://test-project-lemon-seven.vercel.app/field-notes",
+  "orphanLink": {
+    "sourceUrl": "https://test-project-lemon-seven.vercel.app/",
+    "targetUrl": "https://test-project-lemon-seven.vercel.app/field-notes",
+    "anchorText": "Notes on design, technology, and the everyday.",
+    "placement": "CONTEXTUAL_PROPOSAL"
+  }
+}
