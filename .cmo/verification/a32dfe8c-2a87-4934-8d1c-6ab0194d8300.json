@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "rule": "CANONICAL",
+  "url": "https://test-project-lemon-seven.vercel.app/wrong-test-page",
+  "canonicalUrl": "https://test-project-lemon-seven.vercel.app/wrong-test-page"
+}
